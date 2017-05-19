@@ -127,13 +127,13 @@
     echo 10.1.247.148 dockerremote.com >> /etc/hosts
 
 
-- 创建一个目录用于临时存放证书和密钥
-- 
+1、 创建一个目录用于临时存放证书和密钥
+
     root@Test155:~# mkdir tls & cd tls
     root@Test155:~/tls# 
     
-- 在Docker daemon宿主机上生成CA公钥和私钥
-- 
+2、在Docker daemon宿主机上生成CA公钥和私钥
+
     root@Test155:~/tls# openssl genrsa -aes256 -out ca-key.pem 4096
     Generating RSA private key, 4096 bit long modulus
     ................................................................................................................++
@@ -241,8 +241,7 @@ Certificates can be world-readable, but you might want to remove write access to
     $ chmod -v 0444 ca.pem server-cert.pem cert.pem
 
 
-- 配置使得Docker daemon只接受来自提供了CA可信的证书的客户端发出的连接
-- 
+3、 配置使得Docker daemon只接受来自提供了CA可信的证书的客户端发出的连接
 
 创建目录~/.docker/certs,将上面三个文件拷贝过去
 
